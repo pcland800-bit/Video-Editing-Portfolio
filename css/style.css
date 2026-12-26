@@ -1,0 +1,110 @@
+/* ===== 1. COLORS AND FONTS: change these first ===== */
+:root {
+  --bg: #e9ebee;
+  --surface: #ffffff;
+  --ink: #14161a;
+  --muted: #5b616c;
+  --accent: #2f45ff;
+  --dark: #171a21;
+  --display: "Bricolage Grotesque", system-ui, sans-serif;
+  --body: "Instrument Sans", system-ui, sans-serif;
+  --side: clamp(20px, 5vw, 72px);   /* left/right page spacing */
+}
+
+/* ===== 2. BASICS ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 17px/1.6 var(--body); padding-bottom: 48px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.02; letter-spacing: -.02em; }
+h2 { font-size: clamp(2rem, 5vw, 3.6rem); margin-bottom: 40px; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.section { padding: clamp(72px, 11vw, 150px) var(--side); scroll-margin-top: 40px; }
+
+/* ===== 3. HEADER ===== */
+.nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 16px var(--side); background: rgba(233,235,238,.85); backdrop-filter: blur(12px); }
+.nav a { text-decoration: none; font-weight: 500; }
+.nav nav { display: flex; gap: clamp(14px, 3vw, 32px); }
+.nav nav a:hover { color: var(--accent); }
+.logo { font-family: var(--display); font-weight: 700; }
+
+/* ===== 4. HERO ===== */
+.hero { padding: clamp(48px, 9vw, 110px) var(--side) 60px; }
+h1 { font-size: clamp(2.5rem, 8.4vw, 7.5rem); }
+h1 span { display: block; overflow: hidden; padding-bottom: .08em; }
+h1 i { display: block; font-style: normal; animation: rise .9s cubic-bezier(.2,.8,.2,1) both; }
+h1 span + span i { animation-delay: .12s; }
+@keyframes rise { from { transform: translateY(110%); } }
+.lead { color: var(--muted); margin: 20px 0 48px; max-width: 34em; }
+.reel { transform: scale(var(--grow, 1)); }   /* --grow is set on scroll */
+
+/* ===== 5. VIDEO PLAYERS ===== */
+.video { position: relative; aspect-ratio: 16/9; background: var(--dark) center/cover; border-radius: 14px; overflow: hidden; color: #fff; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video button { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(0,0,0,.2); color: #fff; cursor: pointer; font: 600 1rem var(--body); }
+.video button span { background: var(--accent); padding: 14px 26px; border-radius: 99px; display: inline-block; transition: transform .25s; }
+.video button:hover span { transform: scale(1.08); }
+.video .empty { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 16px; }
+
+/* ===== 6. SKILLS STRIP ===== */
+.marquee { overflow: hidden; background: var(--accent); color: #fff; padding: 16px 0; }
+#marquee-track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+#marquee-track span { padding: 0 32px; font: 500 1.3rem var(--display); white-space: nowrap; }
+.marquee:hover #marquee-track { animation-play-state: paused; }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ===== 7. WORK GRID ===== */
+.grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 56px 24px; }
+.card { grid-column: span 6; }
+.card:nth-child(3n+1) { grid-column: span 12; }   /* every 3rd card is wide */
+.card h3 { font-size: 1.5rem; margin-top: 16px; }
+.card p { color: var(--muted); }
+
+/* ===== 8. COLOR COMPARE ===== */
+.dark { background: var(--dark); color: #fff; }
+.compare { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 14px; --pos: 50%; }
+.compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.after { filter: saturate(1.35) contrast(1.15); }
+.before { filter: saturate(.35) contrast(.75) brightness(1.1); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.line { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; background: #fff; }
+.compare input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; }
+.compare:focus-within { outline: 3px solid var(--accent); }
+.dark p { margin-top: 16px; color: #b8bdc8; }
+
+/* ===== 9. PROCESS TIMELINE ===== */
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.timeline li { background: var(--surface); border-top: 6px solid var(--accent); border-radius: 6px; padding: 24px 20px 40px; }
+.timeline h3 { font-size: 1.5rem; margin-bottom: 8px; }
+
+/* ===== 10. ABOUT AND CONTACT ===== */
+.about { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+.big { font: 500 clamp(1.6rem, 3.2vw, 2.6rem)/1.2 var(--display); margin-bottom: 24px; }
+.contact { background: var(--surface); text-align: center; }
+.button { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 16px 36px; border-radius: 99px; transition: background .25s; }
+.button:hover { background: var(--accent); }
+.contact p { margin-top: 32px; display: flex; justify-content: center; gap: 24px; }
+
+/* ===== 11. SCROLL ANIMATION AND PLAYBAR ===== */
+.js .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s, transform .7s; }
+.js .reveal.show { opacity: 1; transform: none; }
+.playbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; align-items: center; gap: 16px;
+  padding: 10px var(--side); background: var(--dark); color: #fff; font-size: 13px; font-variant-numeric: tabular-nums; }
+.track { flex: 1; height: 4px; background: #3a3f4b; }
+#progress { height: 100%; width: 0; background: var(--accent); }
+
+/* ===== 12. TABLET AND PHONE ===== */
+@media (max-width: 900px) {
+  .timeline { grid-template-columns: repeat(2, 1fr); }
+  .about { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .card { grid-column: span 12; }
+  .timeline { grid-template-columns: 1fr; }
+  .compare { aspect-ratio: 4/5; }
+}
+/* For visitors who turned animations off */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reel { transform: none; }
+}
